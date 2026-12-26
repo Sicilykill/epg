@@ -58,9 +58,13 @@ module.exports = {
       const subtitle = $elem.find('.gridSubtitle').text().trim() || null
       
       if (title) {
+        // tvtv.us grid has no synopsis; the subtitle holds the useful detail
+        // (episode name, or the matchup for sports, e.g. "Virginia vs. Northwestern").
+        // Many players only display <desc>, so mirror the subtitle there.
         programs.push({
           title,
           subtitle,
+          description: subtitle,
           start,
           stop
         })
